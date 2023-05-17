@@ -28,3 +28,31 @@
    * Тэги указываем по [умениям](https://yandex.ru/dev/dialogs/smart-home/doc/concepts/capability-types.html) или [свойствам](https://yandex.ru/dev/dialogs/smart-home/doc/concepts/properties-types.html)
    * Если тэгов нет, то будут применяться свойства по умолчанию, а Number будет применять в качестве настроек [свойства](https://yandex.ru/dev/dialogs/smart-home/doc/concepts/float.html) float
    * [режимы](https://yandex.ru/dev/dialogs/smart-home/doc/concepts/mode-instance-modes.html) работы реализованы до американо, если нужно добавить какие-то свяжитесь со мной
+
+## Пример
+
+Предположим, что мы хотим создать термостат, для регулировки температуры.
+   * Первый шаг: Создаём группу, добавляем тег Yandex и тип нашего устройства. Оно будет `devices.types.thermostat`, но отсюда нужна только последняя часть, `thermostat`
+
+![step1](https://github.com/Pshatsillo/OpenhabYandexAlice/assets/10221853/fa1b224a-8b8c-4dec-be15-1bdaf457e52e)
+   * Второй шаг: добавляем регулятор температуры, датчик температуры, выключатель батарей
+> В группу можно добавить множество устройств, но они должны быть в одном экземпляре. Так, например, невозможно добавить в один термостат два датчика температуры и влажности, учитываем это. 
+
+![step2](https://github.com/Pshatsillo/OpenhabYandexAlice/assets/10221853/6ecad05a-5a44-4fb3-b282-90dd0bc8c38b)
+    
+* Третий шаг: настройка устройств внутри группы.
+Теперь нам нужно обозначить, какой item соответствует какому датчику. 
+Switch определится автоматически, а вот с остальными нужно разобраться. 
+Итак: 
+Item **температура**. 
+    * Нажимаем на него, далее в правом верхнем углу edit.
+    * По ссылке на устройство "Термостат" (https://yandex.ru/dev/dialogs/smart-home/doc/concepts/device-type-thermostat.html) понимаем, что датчики в Алисе определяются свойством [devices.properties.float](https://yandex.ru/dev/dialogs/smart-home/doc/concepts/float.html)
+    * Добавляем тег **temperature** и **float**, сохраняем
+
+    * ![step3](https://github.com/Pshatsillo/OpenhabYandexAlice/assets/10221853/7847dfdf-1e32-43fb-b359-364162d8b90a)
+    
+    * Влажность делаем по аналогии, **float**, [humidity](https://yandex.ru/dev/dialogs/smart-home/doc/concepts/float-instance.html#float-instance__humidity)
+    * Теперь нужно настроить регулировку температуры. По версии Яндекс это у нас [Умение](https://yandex.ru/dev/dialogs/smart-home/doc/concepts/capability-types.html) (**range**), и так же температура (**temperature**). Ставим теги, сохраняем
+    * ![Step4](https://github.com/Pshatsillo/OpenhabYandexAlice/assets/10221853/293992fb-6d8e-448a-be85-fd1edbb17424)
+* Готово. Можно обновлять список устройств в Алисе
+

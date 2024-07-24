@@ -19,6 +19,7 @@
 | (Item) Color                         | devices.types.light/ devices.capabilities.color_setting                    |  Управление цветом для светящихся элементов в устройстве   |
 | (Item) Dimmer                        | devices.types.light/                            devices.capabilities.range |  Изменение яркости световых элементов.   |
 | (Item) RolleRshutter                 |   devices.types.openable.curtain                                                   |  Шторы, жалюзи.   |
+| (Item) Contact Тэги (Door, BackDoor, Blinds, Window, GarageDoor, FrontDoor, CellarDoor, SideDoor )|   devices.types.sensor.open                                                   |  Датчик открытия.   |
 
 ## **Составные устройства**
 
